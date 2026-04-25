@@ -37,6 +37,17 @@ def utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
+def validate_runner_command(runner_command: list[str]) -> list[str]:
+    if not runner_command:
+        raise ValueError("runner_command must not be empty.")
+    validated = [str(part) for part in runner_command]
+    if len(validated) >= 2:
+        candidate = Path(validated[1]).expanduser()
+        if candidate.suffix in {".js", ".cjs", ".mjs", ".py"} and not candidate.exists():
+            raise FileNotFoundError(candidate)
+    return validated
+
+
 def clean_json_value(value: Any) -> Any:
     if isinstance(value, dict):
         return {str(key): clean_json_value(item) for key, item in value.items()}
@@ -449,7 +460,14 @@ def build_handler(store: JobStore) -> type[BaseHTTPRequestHandler]:
 
         def do_GET(self) -> None:  # noqa: N802
             if self.path == "/health":
-                self._send_json(HTTPStatus.OK, {"ok": True})
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "job_dir": str(store._job_dir),
+                        "runner_command": list(store._runner_command),
+                    },
+                )
                 return
             prefix = "/jobs/"
             if not self.path.startswith(prefix):
@@ -591,7 +609,7 @@ def main() -> int:
             chrome_profile_dir=args.chrome_profile_dir,
             ready_timeout_seconds=args.browser_ready_timeout_seconds,
         )
-    runner_command = args.runner_command or default_runner_command()
+    runner_command = validate_runner_command(args.runner_command or default_runner_command())
     server = AllyLocalApiServer(
         host=args.host,
         port=args.port,

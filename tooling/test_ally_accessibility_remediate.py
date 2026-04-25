@@ -1037,6 +1037,84 @@ class AllyAccessibilityRemediationTests(unittest.TestCase):
             c_nv_pr = slide_root.find(f".//{{{P_NS}}}cNvPr")
             self.assertEqual(c_nv_pr.get("descr"), remediation_caption("pptx", "deck.pptx", 1))
 
+    def test_pptx_language_fix_updates_presentation_layout_slide_and_master_parts(self) -> None:
+        # Responsible for tooling/remediation/remediation_language_presence.py and multi-part PPTX language rewrites.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "deck.pptx"
+            output_path = Path(temp_dir) / "out.pptx"
+            with zipfile.ZipFile(input_path, "w") as archive:
+                archive.writestr(
+                    "docProps/core.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <cp:coreProperties xmlns:cp="{CORE_PROPS_NS}" xmlns:dc="{DC_NS}"></cp:coreProperties>""",
+                )
+                archive.writestr(
+                    "ppt/presentation.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:presentation xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+                      <p:defaultTextStyle>
+                        <a:defPPr>
+                          <a:defRPr />
+                        </a:defPPr>
+                      </p:defaultTextStyle>
+                    </p:presentation>""",
+                )
+                archive.writestr(
+                    "ppt/slideLayouts/slideLayout1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:sldLayout xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+                      <p:cSld>
+                        <p:spTree>
+                          <p:sp>
+                            <p:txBody>
+                              <a:bodyPr />
+                              <a:lstStyle />
+                              <a:p><a:r><a:rPr /><a:t>Layout text</a:t></a:r></a:p>
+                            </p:txBody>
+                          </p:sp>
+                        </p:spTree>
+                      </p:cSld>
+                    </p:sldLayout>""",
+                )
+                archive.writestr(
+                    "ppt/slideMasters/slideMaster1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:sldMaster xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+                      <p:txStyles><p:titleStyle><a:lvl1pPr><a:defRPr /></a:lvl1pPr></p:titleStyle></p:txStyles>
+                    </p:sldMaster>""",
+                )
+                archive.writestr(
+                    "ppt/slides/slide1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:sld xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+                      <p:cSld>
+                        <p:spTree>
+                          <p:sp>
+                            <p:txBody>
+                              <a:bodyPr />
+                              <a:lstStyle />
+                              <a:p><a:r><a:rPr /><a:t>Slide text</a:t></a:r><a:endParaRPr /></a:p>
+                            </p:txBody>
+                          </p:sp>
+                        </p:spTree>
+                      </p:cSld>
+                    </p:sld>""",
+                )
+
+            changes = remediate_pptx(input_path, output_path, "en-US", "deck.pptx")
+
+            presentation_root = read_zip_xml(output_path, "ppt/presentation.xml")
+            layout_root = read_zip_xml(output_path, "ppt/slideLayouts/slideLayout1.xml")
+            master_root = read_zip_xml(output_path, "ppt/slideMasters/slideMaster1.xml")
+            slide_root = read_zip_xml(output_path, "ppt/slides/slide1.xml")
+
+            self.assertEqual(changes["language_updates"], 5)
+            self.assertEqual(presentation_root.find(f".//{{{A_NS}}}defRPr").get("lang"), "en-US")
+            self.assertEqual(layout_root.find(f".//{{{A_NS}}}rPr").get("lang"), "en-US")
+            self.assertEqual(master_root.find(f".//{{{A_NS}}}defRPr").get("lang"), "en-US")
+            self.assertEqual(slide_root.find(f".//{{{A_NS}}}rPr").get("lang"), "en-US")
+            self.assertEqual(slide_root.find(f".//{{{A_NS}}}endParaRPr").get("lang"), "en-US")
+
     def test_existing_title_language_and_alt_text_are_not_overwritten(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             input_path = Path(temp_dir) / "stable.docx"

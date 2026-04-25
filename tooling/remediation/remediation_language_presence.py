@@ -74,9 +74,16 @@ def remediate_pptx_language(input_path: Path, output_path: Path, language: str) 
     def mutator(src: Path, dst: Path) -> dict[str, object]:
         member_updates: dict[str, bytes] = {}
         language_updates = 0
+        target_members = {"ppt/presentation.xml"}
         with zipfile.ZipFile(src, "r") as archive:
             for name in archive.namelist():
-                if name.startswith("ppt/slideMasters/slideMaster") and name.endswith(".xml"):
+                if not name.endswith(".xml"):
+                    continue
+                if name in target_members or (
+                    name.startswith("ppt/slideMasters/slideMaster")
+                    or name.startswith("ppt/slideLayouts/slideLayout")
+                    or name.startswith("ppt/slides/slide")
+                ):
                     root = ET.fromstring(archive.read(name))
                     changed = set_ppt_language(root, language)
                     language_updates += changed

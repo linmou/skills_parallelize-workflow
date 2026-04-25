@@ -1,6 +1,7 @@
 Intent: document the Ally local API package so the browser runner, parser, and tests can be understood and operated without digging through unrelated `tooling/` files.
 
-Updated: 2026-04-24
+Updated: 2026-04-25
+Commit: pending next commit
 
 # tooling/ally
 
@@ -21,8 +22,12 @@ It exists for one job: take a local `.pptx` or `.docx`, upload it through the re
   - Normalizes score, remaining-issue summaries, page metadata, and highlight metadata.
 - `feedback_launch.cjs`
   - Helper for deriving or capturing the instructor-feedback launch URL from the Ally content list.
+- `content_list_match.cjs`
+  - Shared filename normalization and content-row matching helpers for the runner and its tests.
 - `test_local_api.py`
   - Integration test for the Python API and runner contract.
+- `test_content_list_match.cjs`
+  - Unit tests for content-row normalization and matching.
 - `test_feedback_extract.cjs`
   - Unit tests for feedback parsing and completion rules.
 - `test_feedback_launch.cjs`
@@ -35,7 +40,7 @@ It exists for one job: take a local `.pptx` or `.docx`, upload it through the re
 3. `local_api.py` reuses an existing Chrome CDP session or opens a dedicated Chrome login window and waits until the PSU Ally page is reachable.
 4. `playwright_runner.cjs` attaches to the authenticated Chrome session exposed by `ALLY_CHROME_CDP_URL`.
 5. The runner opens the PSU Ally course tool, finds the matching content item, launches the feedback page, uploads the local replacement file, and waits for the post-upload state.
-   It can now match either the original Ally target name or the saved local filename shown in the content list.
+   It now prefers `external_id`, accepts both the original Ally target name and the saved local filename, and keeps broader file-row candidates instead of only rows labeled `opens in new window`.
 6. `feedback_extract.cjs` converts the live Ally pane into structured JSON.
 7. `GET /jobs/<job_id>` returns the persisted result and artifact paths.
 
@@ -70,6 +75,12 @@ Successful jobs return a `result` object with these stable top-level fields:
 - `course_url`
 - `content_url`
 - `external_id`
+
+`GET /health` now also reports:
+
+- `ok`
+- `job_dir`
+- `runner_command`
 
 Each issue currently looks like this:
 
@@ -194,6 +205,7 @@ Run the focused package tests:
 
 ```bash
 node --test \
+  tooling/ally/test_content_list_match.cjs \
   tooling/ally/test_feedback_extract.cjs \
   tooling/ally/test_feedback_launch.cjs
 

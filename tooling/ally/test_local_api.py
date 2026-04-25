@@ -14,6 +14,7 @@ from unittest import mock
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+import tooling.ally.local_api as local_api_module
 from tooling.ally.local_api import AllyLocalApiServer, prepare_browser_for_startup
 
 
@@ -35,6 +36,37 @@ def get_json(url: str) -> tuple[int, dict[str, object]]:
 
 class AllyLocalApiTests(unittest.TestCase):
     # Responsible for tooling/ally/local_api.py and verifying the local Ally job API preserves structured issue locations for downstream remediation.
+
+    def test_health_reports_runner_command_and_job_dir(self) -> None:
+        # Responsible for tooling/ally/local_api.py and ensuring monitor-owned rescoring can reject stale or misconfigured Ally APIs before submitting jobs.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            job_dir = root / "jobs"
+
+            server = AllyLocalApiServer(
+                host="127.0.0.1",
+                port=0,
+                job_dir=job_dir,
+                runner_command=[sys.executable, "-c", "print('{}')"],
+                course_tool_url="https://psu.instructure.com/courses/2366592/external_tools/282278",
+                runner_timeout_seconds=30.0,
+            )
+            server.start()
+            try:
+                status_code, payload = get_json(f"{server.base_url}/health")
+                self.assertEqual(status_code, 200)
+                self.assertEqual(payload["ok"], True)
+                self.assertEqual(payload["job_dir"], str(job_dir))
+                self.assertEqual(payload["runner_command"], [sys.executable, "-c", "print('{}')"])
+            finally:
+                server.close()
+
+    def test_validate_runner_command_rejects_missing_runner_script(self) -> None:
+        # Responsible for tooling/ally/local_api.py and ensuring stale runner paths fail fast before the API accepts live rescoring jobs.
+        with self.assertRaises(FileNotFoundError):
+            local_api_module.validate_runner_command(
+                [sys.executable, "/tmp/definitely-missing-ally-runner.cjs"]
+            )
 
     def test_prepare_browser_for_startup_reuses_ready_cdp_session(self) -> None:
         with (
