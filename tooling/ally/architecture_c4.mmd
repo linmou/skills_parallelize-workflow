@@ -1,0 +1,17 @@
+%% Purpose: brief C4-style architecture diagram for the Ally local API package.
+flowchart LR
+    user[User or remediation script]
+    api[Local Ally API<br/>local_api.py]
+    runner[Browser runner<br/>playwright_runner.cjs]
+    chrome[Authenticated Chrome<br/>CDP]
+    ally[PSU Canvas + Ally]
+    files[Local Office files]
+    artifacts[Job JSON + artifacts]
+
+    user -->|POST /jobs, GET /jobs/:id| api
+    api -->|spawn job| runner
+    runner -->|attach via ALLY_CHROME_CDP_URL| chrome
+    chrome -->|open feedback UI and replace file| ally
+    runner -->|read upload file| files
+    api -->|persist state| artifacts
+    runner -->|write screenshots/html/logs| artifacts

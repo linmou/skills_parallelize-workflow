@@ -1,0 +1,10 @@
+%% Purpose: brief data workflow diagram for uploading a local file through the Ally local API.
+flowchart TD
+    A[Local .pptx or .docx] --> B[POST /jobs]
+    B --> C[API creates queued job]
+    C --> D[Runner opens live Ally feedback page]
+    D --> E[Runner matches target course file by name]
+    E --> F[Runner uploads local file as replacement]
+    F --> G[Course material is replaced in Canvas/Ally]
+    G --> H[Runner extracts score, issues, positions]
+    H --> I[GET /jobs/:id returns structured feedback]

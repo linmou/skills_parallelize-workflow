@@ -1,0 +1,4 @@
+interface:
+  display_name: "Materials Improvement Loop"
+  short_description: "Evolve remediation from Ally feedback with a final PowerPoint fallback"
+  default_prompt: "Use $materials-improvement-loop to iteratively remediate local course materials, refine shared remediation methods from Ally evidence, use $fast-multi-agent-tdd for shared remediation-code changes, rescore with Ally, and use $PowerPoint as the final PPTX fallback before skipping after four failed refinement turns."

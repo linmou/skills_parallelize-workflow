@@ -1,0 +1,2896 @@
+{
+  "generated_at": "2026-04-18T15:22:25Z",
+  "source_course": {
+    "lastCrawlTime": null,
+    "url": "https://psu.instructure.com/courses/2362618",
+    "students": 126,
+    "score": {
+      "total": 0.7022094548888989,
+      "files": 0.5269975977946716,
+      "aafs": 0.7022094548888989,
+      "after": 0.7022094548888989,
+      "richContent": 0.9846938775510204
+    },
+    "total": 128,
+    "id": "2362618",
+    "deletedOn": null,
+    "issues": {
+      "Title": {
+        "count": 2,
+        "appliesTo": 3
+      },
+      "HtmlImageAlt": {
+        "count": 3,
+        "appliesTo": 49
+      },
+      "HeadingsPresence": {
+        "count": 24,
+        "appliesTo": 59
+      },
+      "HeadingsStartAtOne": {
+        "count": 1,
+        "appliesTo": 59
+      },
+      "ImageContrast": {
+        "count": 6,
+        "appliesTo": 20
+      },
+      "ImageDecorative": {
+        "count": 18,
+        "appliesTo": 20
+      },
+      "LibraryReference": {
+        "count": 59,
+        "appliesTo": 59
+      },
+      "TableHeaders": {
+        "count": 18,
+        "appliesTo": 59
+      },
+      "LanguagePresence": {
+        "count": 11,
+        "appliesTo": 59
+      },
+      "AlternativeText": {
+        "count": 26,
+        "appliesTo": 59
+      },
+      "ImageDescription": {
+        "count": 18,
+        "appliesTo": 20
+      },
+      "Contrast": {
+        "count": 42,
+        "appliesTo": 59
+      },
+      "Tagged": {
+        "count": 1,
+        "appliesTo": 3
+      }
+    },
+    "content": {
+      "files": {
+        "presentation": 30,
+        "document": 26,
+        "image": 20,
+        "pdf": 3
+      },
+      "richContent": {
+        "application/x-assignment": 25,
+        "application/x-quiz": 14,
+        "application/x-announcement": 8,
+        "application/x-page": 2
+      }
+    },
+    "modifiedOn": null,
+    "lastReportTime": null,
+    "name": "EDPSY 101, Section 002: Statistical Data (22511--UP---P-EDPSY---101-------002-)",
+    "code": "EDPSY 101, Section 002: Statistical Data (22511--UP---P-EDPSY---101-------002-)",
+    "courses": 1
+  },
+  "files": [
+    {
+      "external_id": "175608191",
+      "original_name": "Practice question_0317.docx",
+      "saved_name": "175608191__Practice question_0317.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175608191/download",
+      "accessibility_score_raw": 0.4243531859448554,
+      "accessibility_score_percent": 42,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.7861466039004708
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "Contrast": 0.7861466039004708,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "177834249",
+      "original_name": "image-dc35126d-b10c-4b29-a7b3-eaf4ce825ef8.png",
+      "saved_name": "177834249__image-dc35126d-b10c-4b29-a7b3-eaf4ce825ef8.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177834249/download",
+      "accessibility_score_raw": 0.04281751811504364,
+      "accessibility_score_percent": 4,
+      "issues": [
+        {
+          "rule": "ImageContrast",
+          "label": "The image has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.17127007246017456
+        },
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "ImageOcr": 0,
+        "ImageContrast": 0.17127007246017456,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "173106345",
+      "original_name": "EDPSY 101_250117.pptx",
+      "saved_name": "173106345__EDPSY 101_250117.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173106345/download",
+      "accessibility_score_raw": 0.6307556279342722,
+      "accessibility_score_percent": 63,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.2666666666666667
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.963849765258216
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.2666666666666667,
+        "Contrast": 0.963849765258216,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250117.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "173984200",
+      "original_name": "image-1.png",
+      "saved_name": "173984200__image-1.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173984200/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageOcr": 0,
+        "ImageContrast": 1,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "175608183",
+      "original_name": "EDPSY 101_250317.pptx",
+      "saved_name": "175608183__EDPSY 101_250317.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175608183/download",
+      "accessibility_score_raw": 0.43891705765126793,
+      "accessibility_score_percent": 44,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.0625
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.8486065779563143
+        },
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "AlternativeText": 0.0625,
+        "Contrast": 0.8486065779563143,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250317.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "175726168",
+      "original_name": "Recruitment.pptx",
+      "saved_name": "175726168__Recruitment.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175726168/download",
+      "accessibility_score_raw": 1,
+      "accessibility_score_percent": 100,
+      "issues": [],
+      "issue_count": 0,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "Recruitment.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "177571982",
+      "original_name": "002_finalexam.pptx",
+      "saved_name": "177571982__002_finalexam.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177571982/download",
+      "accessibility_score_raw": 1,
+      "accessibility_score_percent": 100,
+      "issues": [],
+      "issue_count": 0,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "002_finalexam.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "176909159",
+      "original_name": "EDPSY 101_250414.pptx",
+      "saved_name": "176909159__EDPSY 101_250414.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176909159/download",
+      "accessibility_score_raw": 0.6496106280193237,
+      "accessibility_score_percent": 65,
+      "issues": [
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9455716586151369
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.9455716586151369,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250414.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "177136623",
+      "original_name": "EDPSY 101_250418.pptx",
+      "saved_name": "177136623__EDPSY 101_250418.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177136623/download",
+      "accessibility_score_raw": 0.5253556012961839,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.6818181818181819
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9106181348266207
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 4,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "AlternativeText": 0.6818181818181819,
+        "Contrast": 0.9106181348266207,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250418.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "175008315",
+      "original_name": "EDPSY 101_250226.pptx",
+      "saved_name": "175008315__EDPSY 101_250226.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175008315/download",
+      "accessibility_score_raw": 0.5691528977189914,
+      "accessibility_score_percent": 57,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.2222222222222222
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9722343681679055
+        },
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "AlternativeText": 0.2222222222222222,
+        "Contrast": 0.9722343681679055,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250226.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "177175743",
+      "original_name": "image-fb9ff777-b326-4b2e-9120-88bc5ee203e2.png",
+      "saved_name": "177175743__image-fb9ff777-b326-4b2e-9120-88bc5ee203e2.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177175743/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageContrast": 1,
+        "ImageOcr": 0,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "176295164",
+      "original_name": "CI solution.docx",
+      "saved_name": "176295164__CI solution.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176295164/download",
+      "accessibility_score_raw": 0.42465624999999996,
+      "accessibility_score_percent": 42,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.5
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.5,
+        "Contrast": 1,
+        "LibraryReference": 0
+      }
+    },
+    {
+      "external_id": "177175101",
+      "original_name": "image-6.png",
+      "saved_name": "177175101__image-6.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177175101/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageOcr": 0,
+        "ImageContrast": 1,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "175834576",
+      "original_name": "EDPSY 101_250321_final.pptx",
+      "saved_name": "175834576__EDPSY 101_250321_final.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175834576/download",
+      "accessibility_score_raw": 0.5558129774382661,
+      "accessibility_score_percent": 56,
+      "issues": [
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.7976550008882572
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.7976550008882572,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250321_final.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "176139973",
+      "original_name": "Lesly Worksheet3 solutions.docx",
+      "saved_name": "176139973__Lesly Worksheet3 solutions.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176139973/download",
+      "accessibility_score_raw": 0.5120492444390715,
+      "accessibility_score_percent": 51,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9703094777562863
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.9703094777562863,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "176830845",
+      "original_name": "Homework #3 solution.docx",
+      "saved_name": "176830845__Homework #3 solution.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176830845/download",
+      "accessibility_score_raw": 0.5294859825604052,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.7561379579111458
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsSequential": 1,
+        "HeadingsHigherLevel": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "HeadingsStartAtOne": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.7561379579111458,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "173893590",
+      "original_name": "Create grouped frequency table_solution.docx",
+      "saved_name": "173893590__Create grouped frequency table_solution.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173893590/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "176764444",
+      "original_name": "image-5.png",
+      "saved_name": "176764444__image-5.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1776523962168,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176764444/download",
+      "accessibility_score_raw": 1,
+      "accessibility_score_percent": 100,
+      "issues": [],
+      "issue_count": 0,
+      "raw_results": {
+        "ImageDescription": 1,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "176013560",
+      "original_name": "Worksheet3.docx",
+      "saved_name": "176013560__Worksheet3.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176013560/download",
+      "accessibility_score_raw": 0.4863429749250477,
+      "accessibility_score_percent": 49,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.91632597437994
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.91632597437994,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "173279471",
+      "original_name": "Worksheet#1.docx",
+      "saved_name": "173279471__Worksheet#1.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173279471/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      }
+    },
+    {
+      "external_id": "175640697",
+      "original_name": "Practice question Solution_0317.docx",
+      "saved_name": "175640697__Practice question Solution_0317.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175640697/download",
+      "accessibility_score_raw": 0.3828781922884327,
+      "accessibility_score_percent": 38,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.699048572859289
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.699048572859289,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "173503103",
+      "original_name": "EDPSY 101_250124.pptx",
+      "saved_name": "173503103__EDPSY 101_250124.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173503103/download",
+      "accessibility_score_raw": 0.6953449307304785,
+      "accessibility_score_percent": 70,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.6
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9827275998560633
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0.5
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.6,
+        "Contrast": 0.9827275998560633,
+        "LibraryReference": 0,
+        "TableHeaders": 0.5,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250124.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "178142597",
+      "original_name": "Screenshot 2025-05-09 at 20.28.16.png",
+      "saved_name": "178142597__Screenshot 2025-05-09 at 20.28.16.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/178142597/download",
+      "accessibility_score_raw": 0.21721316874027252,
+      "accessibility_score_percent": 22,
+      "issues": [
+        {
+          "rule": "ImageContrast",
+          "label": "The image has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.8688526749610901
+        },
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "ImageContrast": 0.8688526749610901,
+        "ImageOcr": 0,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "173821147",
+      "original_name": "EDPSY 101_250203.pptx",
+      "saved_name": "173821147__EDPSY 101_250203.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173821147/download",
+      "accessibility_score_raw": 0.8904085412243454,
+      "accessibility_score_percent": 89,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.8
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9826610049539986
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.8,
+        "Contrast": 0.9826610049539986,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250203.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "174452417",
+      "original_name": "EDPSY 101_250214.pptx",
+      "saved_name": "174452417__EDPSY 101_250214.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174452417/download",
+      "accessibility_score_raw": 0.8970763700574794,
+      "accessibility_score_percent": 90,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.7941176470588236
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9936958234830575
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.7941176470588236,
+        "Contrast": 0.9936958234830575,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250214.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "173748348",
+      "original_name": "HW#1.docx",
+      "saved_name": "173748348__HW#1.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173748348/download",
+      "accessibility_score_raw": 0.49619432527301094,
+      "accessibility_score_percent": 50,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.983619344773791
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0.5
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.983619344773791,
+        "LibraryReference": 0,
+        "TableHeaders": 0.5,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "173710800",
+      "original_name": "EDPSY 101_250131.pptx",
+      "saved_name": "173710800__EDPSY 101_250131.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173710800/download",
+      "accessibility_score_raw": 0.6683601939490614,
+      "accessibility_score_percent": 67,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.3529411764705882
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9610589898470634
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.3529411764705882,
+        "Contrast": 0.9610589898470634,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250131.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "177234017",
+      "original_name": "EDPSY 101_250421.pptx",
+      "saved_name": "177234017__EDPSY 101_250421.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177234017/download",
+      "accessibility_score_raw": 0.9631782945736433,
+      "accessibility_score_percent": 96,
+      "issues": [
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9612403100775194
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.9612403100775194,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250421.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "176612338",
+      "original_name": "Homework #3.docx",
+      "saved_name": "176612338__Homework #3.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176612338/download",
+      "accessibility_score_raw": 0.6791980178350698,
+      "accessibility_score_percent": 68,
+      "issues": [
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.992230266643122
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsSequential": 1,
+        "HeadingsHigherLevel": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "HeadingsStartAtOne": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.992230266643122,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "173609178",
+      "original_name": "EDPSY 101_250129.pptx",
+      "saved_name": "173609178__EDPSY 101_250129.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173609178/download",
+      "accessibility_score_raw": 0.471173604704797,
+      "accessibility_score_percent": 47,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9824723247232472
+        },
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "AlternativeText": 0,
+        "Contrast": 0.9824723247232472,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250129.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "177834184",
+      "original_name": "image-6aea1072-91be-41bd-9e4d-f35612973e4f.png",
+      "saved_name": "177834184__image-6aea1072-91be-41bd-9e4d-f35612973e4f.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1776523801612,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177834184/download",
+      "accessibility_score_raw": 1,
+      "accessibility_score_percent": 100,
+      "issues": [],
+      "issue_count": 0,
+      "raw_results": {
+        "ImageDescription": 1,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "174847117",
+      "original_name": "EDPSY 101_250224.pptx",
+      "saved_name": "174847117__EDPSY 101_250224.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174847117/download",
+      "accessibility_score_raw": 0.44722773710493813,
+      "accessibility_score_percent": 45,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.10169491525423724
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.832986389111289
+        },
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "AlternativeText": 0.10169491525423724,
+        "Contrast": 0.832986389111289,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250224.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "174193784",
+      "original_name": "EDPSY 101_250210.pptx",
+      "saved_name": "174193784__EDPSY 101_250210.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174193784/download",
+      "accessibility_score_raw": 0.8737245971620972,
+      "accessibility_score_percent": 87,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.736842105263158
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9980759980759981
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.736842105263158,
+        "Contrast": 0.9980759980759981,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250210.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "177032013",
+      "original_name": "EDPSY 101_250416.pptx",
+      "saved_name": "177032013__EDPSY 101_250416.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177032013/download",
+      "accessibility_score_raw": 0.5355229645371856,
+      "accessibility_score_percent": 54,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.5416666666666667
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.897363937055227
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.5416666666666667,
+        "Contrast": 0.897363937055227,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250416.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "177834257",
+      "original_name": "image-c3efc971-b49b-4d64-a833-d40607375f33.png",
+      "saved_name": "177834257__image-c3efc971-b49b-4d64-a833-d40607375f33.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177834257/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "174787243",
+      "original_name": "EDPSY 101_250221.pptx",
+      "saved_name": "174787243__EDPSY 101_250221.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174787243/download",
+      "accessibility_score_raw": 0.9190694679054054,
+      "accessibility_score_percent": 92,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.8333333333333334
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9977477477477478
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.8333333333333334,
+        "Contrast": 0.9977477477477478,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250221.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "174663903",
+      "original_name": "Worksheet #2_revised.docx",
+      "saved_name": "174663903__Worksheet #2_revised.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174663903/download",
+      "accessibility_score_raw": 0.48106249999999995,
+      "accessibility_score_percent": 48,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "174247237",
+      "original_name": "image-2.png",
+      "saved_name": "174247237__image-2.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174247237/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "177175104",
+      "original_name": "image-7.png",
+      "saved_name": "177175104__image-7.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177175104/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageContrast": 1,
+        "ImageOcr": 0,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "175125591",
+      "original_name": "Correlation_Practice Question solution.docx",
+      "saved_name": "175125591__Correlation_Practice Question solution.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175125591/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "173983331",
+      "original_name": "Screenshot 2025-02-05 at 15.59.50-1.png",
+      "saved_name": "173983331__Screenshot 2025-02-05 at 15.59.50-1.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173983331/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "173982406",
+      "original_name": "image.png",
+      "saved_name": "173982406__image.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173982406/download",
+      "accessibility_score_raw": 0.08234870433807373,
+      "accessibility_score_percent": 8,
+      "issues": [
+        {
+          "rule": "ImageContrast",
+          "label": "The image has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.3293948173522949
+        },
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "ImageOcr": 0,
+        "ImageContrast": 0.3293948173522949,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "177571398",
+      "original_name": "Study guide for exam 4.docx",
+      "saved_name": "177571398__Study guide for exam 4.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177571398/download",
+      "accessibility_score_raw": 0.45403695054945054,
+      "accessibility_score_percent": 45,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9373048004626952
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.9373048004626952,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "176060942",
+      "original_name": "Worksheet3.docx",
+      "saved_name": "176060942__Worksheet3.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176060942/download",
+      "accessibility_score_raw": 0.4863429749250477,
+      "accessibility_score_percent": 49,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.91632597437994
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.91632597437994,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "176597061",
+      "original_name": "EDPSY 101_250407_short.pptx",
+      "saved_name": "176597061__EDPSY 101_250407_short.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176597061/download",
+      "accessibility_score_raw": 0.6413374406958354,
+      "accessibility_score_percent": 64,
+      "issues": [
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9325250395361097
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.9325250395361097,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250407_short.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "176181942",
+      "original_name": "EDPSY 101_250328.pptx",
+      "saved_name": "176181942__EDPSY 101_250328.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176181942/download",
+      "accessibility_score_raw": 0.8266826976923202,
+      "accessibility_score_percent": 83,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.7608695652173914
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9282723466229748
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.7608695652173914,
+        "Contrast": 0.9282723466229748,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250328.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "175735448",
+      "original_name": "0319_exercise solution.docx",
+      "saved_name": "175735448__0319_exercise solution.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175735448/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      }
+    },
+    {
+      "external_id": "173392102",
+      "original_name": "Worksheet#1_solution.docx",
+      "saved_name": "173392102__Worksheet#1_solution.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173392102/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      }
+    },
+    {
+      "external_id": "178142603",
+      "original_name": "Screenshot 2025-05-09 at 20.28.16-1.png",
+      "saved_name": "178142603__Screenshot 2025-05-09 at 20.28.16-1.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/178142603/download",
+      "accessibility_score_raw": 0.21721316874027252,
+      "accessibility_score_percent": 22,
+      "issues": [
+        {
+          "rule": "ImageContrast",
+          "label": "The image has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.8688526749610901
+        },
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "ImageContrast": 0.8688526749610901,
+        "ImageOcr": 0,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "174448983",
+      "original_name": "Z-Table_EDPSY 101.pdf",
+      "saved_name": "174448983__Z-Table_EDPSY 101.pdf",
+      "file_type": "pdf",
+      "mime_type": "application/pdf",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174448983/download",
+      "accessibility_score_raw": 0.31837499999999996,
+      "accessibility_score_percent": 32,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Title",
+          "label": "The document is missing a title",
+          "severity": "Minor",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "AlternativeText": 0,
+        "Tagged": 1,
+        "LibraryReference": 0,
+        "Scanned": 1,
+        "Title": 0
+      }
+    },
+    {
+      "external_id": "177291772",
+      "original_name": "Homework 4.docx",
+      "saved_name": "177291772__Homework 4.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177291772/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      }
+    },
+    {
+      "external_id": "173961053",
+      "original_name": "101 HW#1_solutions.docx",
+      "saved_name": "173961053__101 HW#1_solutions.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173961053/download",
+      "accessibility_score_raw": 0.48958417168674695,
+      "accessibility_score_percent": 49,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9231325301204819
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "Contrast": 0.9231325301204819,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "172892387",
+      "original_name": "Bruce M. King, Patrick J. Rosopa, Edward W. Minium - Statistical Reasoning In The Behavioral Sciences-John Wiley & Sons (2018).pdf",
+      "saved_name": "172892387__Bruce M. King, Patrick J. Rosopa, Edward W. Minium - Statistical Reasoning In The Behavioral Sciences-John Wiley & Sons (2018).pdf",
+      "file_type": "pdf",
+      "mime_type": "application/pdf",
+      "upload_type": "File",
+      "upload_time_ms": 1775924869000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/172892387/download",
+      "accessibility_score_raw": 0.4873536837225203,
+      "accessibility_score_percent": 49,
+      "issues": [
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        },
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9970163479269833
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "LanguagePresence": 0,
+        "HeadingsPresence": 0,
+        "LibraryReference": 0,
+        "Scanned": 1,
+        "Title": 1,
+        "Contrast": 0.9970163479269833,
+        "Tagged": 1
+      }
+    },
+    {
+      "external_id": "176292479",
+      "original_name": "EDPSY 101_250331.pptx",
+      "saved_name": "176292479__EDPSY 101_250331.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176292479/download",
+      "accessibility_score_raw": 0.7334949920933858,
+      "accessibility_score_percent": 73,
+      "issues": [
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        },
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.7096774193548387
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.8935257967700443
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "LanguagePresence": 0,
+        "HeadingsPresence": 1,
+        "AlternativeText": 0.7096774193548387,
+        "Contrast": 0.8935257967700443,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250331.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "175657914",
+      "original_name": "AI in Sourcing_Sign up flyer.png",
+      "saved_name": "175657914__AI in Sourcing_Sign up flyer.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175657914/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageContrast": 1,
+        "ImageOcr": 0,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "174561249",
+      "original_name": "EDPSY 101_250217.pptx",
+      "saved_name": "174561249__EDPSY 101_250217.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174561249/download",
+      "accessibility_score_raw": 0.8308129026516318,
+      "accessibility_score_percent": 83,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.775
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9258004926108374
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.775,
+        "Contrast": 0.9258004926108374,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250217.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "173024201",
+      "original_name": "EDPSY 101_250115.pptx",
+      "saved_name": "173024201__EDPSY 101_250115.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173024201/download",
+      "accessibility_score_raw": 0.6718653325931949,
+      "accessibility_score_percent": 67,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.38888888888888884
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9415811858894171
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.38888888888888884,
+        "Contrast": 0.9415811858894171,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250115.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "175941004",
+      "original_name": "EDPSY 101_250324.pptx",
+      "saved_name": "175941004__EDPSY 101_250324.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175941004/download",
+      "accessibility_score_raw": 0.5413890991084387,
+      "accessibility_score_percent": 54,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.9245283018867925
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.7941006362058993
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.9245283018867925,
+        "Contrast": 0.7941006362058993,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250324.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "175125404",
+      "original_name": "EDPSY 101_250228.pptx",
+      "saved_name": "175125404__EDPSY 101_250228.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175125404/download",
+      "accessibility_score_raw": 0.5842160653387072,
+      "accessibility_score_percent": 58,
+      "issues": [
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        },
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.2666666666666667
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.96248643621144
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "LanguagePresence": 0,
+        "HeadingsPresence": 1,
+        "AlternativeText": 0.2666666666666667,
+        "Contrast": 0.96248643621144,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250228.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "176492877",
+      "original_name": "EDPSY 101_250404.pptx",
+      "saved_name": "176492877__EDPSY 101_250404.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176492877/download",
+      "accessibility_score_raw": 0.7209286899578226,
+      "accessibility_score_percent": 72,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.5416666666666667
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9155237286078408
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.5416666666666667,
+        "Contrast": 0.9155237286078408,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250404.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "176440481",
+      "original_name": "Flyer for Graph Study_25S.docx",
+      "saved_name": "176440481__Flyer for Graph Study_25S.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176440481/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      }
+    },
+    {
+      "external_id": "175229935",
+      "original_name": "EDPSY 101_250303.pptx",
+      "saved_name": "175229935__EDPSY 101_250303.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175229935/download",
+      "accessibility_score_raw": 0.6129816826215023,
+      "accessibility_score_percent": 61,
+      "issues": [
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        },
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.3157894736842105
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9734904270986745
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "LanguagePresence": 0,
+        "HeadingsPresence": 1,
+        "AlternativeText": 0.3157894736842105,
+        "Contrast": 0.9734904270986745,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250303.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "176764424",
+      "original_name": "image-3.png",
+      "saved_name": "176764424__image-3.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176764424/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "174325630",
+      "original_name": "EDPSY 101_250212.pptx",
+      "saved_name": "174325630__EDPSY 101_250212.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174325630/download",
+      "accessibility_score_raw": 0.8450076795841209,
+      "accessibility_score_percent": 85,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.782608695652174
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9386189258312021
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.782608695652174,
+        "Contrast": 0.9386189258312021,
+        "LibraryReference": 0,
+        "TableHeaders": 1,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250212.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "174247268",
+      "original_name": "Letter to Students.docx",
+      "saved_name": "174247268__Letter to Students.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174247268/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      }
+    },
+    {
+      "external_id": "175304959",
+      "original_name": "Homework 2 Solution.docx",
+      "saved_name": "175304959__Homework 2 Solution.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175304959/download",
+      "accessibility_score_raw": 0.9205298611111111,
+      "accessibility_score_percent": 92,
+      "issues": [
+        {
+          "rule": "HeadingsStartAtOne",
+          "label": "The document's heading structure does not begin at one",
+          "severity": "Minor",
+          "rule_score": 0
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0.8888888888888888
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsSequential": 1,
+        "HeadingsHigherLevel": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "HeadingsStartAtOne": 0,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0,
+        "TableHeaders": 0.8888888888888888,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "173492883",
+      "original_name": "EDPSY 101_250127.pptx",
+      "saved_name": "173492883__EDPSY 101_250127.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173492883/download",
+      "accessibility_score_raw": 0.7044664323500024,
+      "accessibility_score_percent": 70,
+      "issues": [
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.6363636363636364
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9782839921999645
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0.5
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "AlternativeText": 0.6363636363636364,
+        "Contrast": 0.9782839921999645,
+        "LibraryReference": 0,
+        "TableHeaders": 0.5,
+        "LanguagePresence": 1
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250127.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "175451596",
+      "original_name": "Exam 2.docx",
+      "saved_name": "175451596__Exam 2.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175451596/download",
+      "accessibility_score_raw": 0.5089173421046017,
+      "accessibility_score_percent": 51,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9739877855688758
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0.8888888888888888
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.9739877855688758,
+        "LibraryReference": 0,
+        "TableHeaders": 0.8888888888888888,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "173960997",
+      "original_name": "HW1_answers& notes.docx",
+      "saved_name": "173960997__HW1_answers& notes.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173960997/download",
+      "accessibility_score_raw": 0.48106249999999995,
+      "accessibility_score_percent": 48,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "178142621",
+      "original_name": "Screenshot 2025-05-09 at 20.28.16-2.png",
+      "saved_name": "178142621__Screenshot 2025-05-09 at 20.28.16-2.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/178142621/download",
+      "accessibility_score_raw": 0.21721316874027252,
+      "accessibility_score_percent": 22,
+      "issues": [
+        {
+          "rule": "ImageContrast",
+          "label": "The image has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.8688526749610901
+        },
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "ImageContrast": 0.8688526749610901,
+        "ImageOcr": 0,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "177175741",
+      "original_name": "image-b055302b-e832-40d1-b9ad-f995b1bee874.png",
+      "saved_name": "177175741__image-b055302b-e832-40d1-b9ad-f995b1bee874.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177175741/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageOcr": 0,
+        "ImageContrast": 1,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "177571417",
+      "original_name": "Homework 4 Solution_3.pdf",
+      "saved_name": "177571417__Homework 4 Solution_3.pdf",
+      "file_type": "pdf",
+      "mime_type": "application/pdf",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/177571417/download",
+      "accessibility_score_raw": 0.05,
+      "accessibility_score_percent": 5,
+      "issues": [
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        },
+        {
+          "rule": "Title",
+          "label": "The document is missing a title",
+          "severity": "Minor",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.9820963172804532
+        },
+        {
+          "rule": "Tagged",
+          "label": "The document is untagged",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 4,
+      "raw_results": {
+        "LanguagePresence": 0,
+        "LibraryReference": 0,
+        "Scanned": 1,
+        "Title": 0,
+        "Contrast": 0.9820963172804532,
+        "Tagged": 0
+      }
+    },
+    {
+      "external_id": "174247246",
+      "original_name": "Letter to Students (1) (1).docx",
+      "saved_name": "174247246__Letter to Students (1) (1).docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/174247246/download",
+      "accessibility_score_raw": 0.5261875,
+      "accessibility_score_percent": 53,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "LanguagePresence": 1,
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "Contrast": 1,
+        "LibraryReference": 0
+      }
+    },
+    {
+      "external_id": "178142610",
+      "original_name": "Screenshot 2025-05-09 at 20.28.31.png",
+      "saved_name": "178142610__Screenshot 2025-05-09 at 20.28.31.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/178142610/download",
+      "accessibility_score_raw": 0.2031729817390442,
+      "accessibility_score_percent": 20,
+      "issues": [
+        {
+          "rule": "ImageContrast",
+          "label": "The image has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.8126919269561768
+        },
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 2,
+      "raw_results": {
+        "ImageContrast": 0.8126919269561768,
+        "ImageOcr": 0,
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "191322136",
+      "original_name": "Variance practice_Solution.docx",
+      "saved_name": "191322136__Variance practice_Solution.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1776524555095,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/191322136/download",
+      "accessibility_score_raw": 0.684125,
+      "accessibility_score_percent": 68,
+      "issues": [
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "HeadingsSequential": 1,
+        "HeadingsHigherLevel": 1,
+        "HeadingsPresence": 1,
+        "LanguageCorrect": 1,
+        "HeadingsStartAtOne": 1,
+        "AlternativeText": 1,
+        "Contrast": 1,
+        "LibraryReference": 0,
+        "TableHeaders": 0,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "176395035",
+      "original_name": "EDPSY 101_250402.pptx",
+      "saved_name": "176395035__EDPSY 101_250402.pptx",
+      "file_type": "presentation",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176395035/download",
+      "accessibility_score_raw": 0.6594036733615221,
+      "accessibility_score_percent": 66,
+      "issues": [
+        {
+          "rule": "LanguagePresence",
+          "label": "The document does not have a language set",
+          "severity": "Minor",
+          "rule_score": 0
+        },
+        {
+          "rule": "AlternativeText",
+          "label": "The document contains images without a description",
+          "severity": "Major",
+          "rule_score": 0.5263157894736843
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.8987426282407922
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "LanguagePresence": 0,
+        "HeadingsPresence": 1,
+        "AlternativeText": 0.5263157894736843,
+        "Contrast": 0.8987426282407922,
+        "LibraryReference": 0
+      },
+      "safe_clean_names_rebuilt_from_allowed_sources": true,
+      "safe_clean_names_output_name": "EDPSY 101_250402.pptx",
+      "safe_clean_names_source_folder": "remediated_files_safe",
+      "safe_clean_names_unavailable_in_allowed_sources": false
+    },
+    {
+      "external_id": "175151061",
+      "original_name": "Homework 2.docx",
+      "saved_name": "175151061__Homework 2.docx",
+      "file_type": "document",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/175151061/download",
+      "accessibility_score_raw": 0.5173176779444824,
+      "accessibility_score_percent": 52,
+      "issues": [
+        {
+          "rule": "HeadingsPresence",
+          "label": "The document does not have any headings",
+          "severity": "Major",
+          "rule_score": 0
+        },
+        {
+          "rule": "Contrast",
+          "label": "The document has contrast issues",
+          "severity": "Major",
+          "rule_score": 0.991816321891339
+        },
+        {
+          "rule": "TableHeaders",
+          "label": "The document has tables that don't have any headers",
+          "severity": "Major",
+          "rule_score": 0.8888888888888888
+        }
+      ],
+      "issue_count": 3,
+      "raw_results": {
+        "HeadingsPresence": 0,
+        "LanguageCorrect": 1,
+        "AlternativeText": 1,
+        "Contrast": 0.991816321891339,
+        "LibraryReference": 0,
+        "TableHeaders": 0.8888888888888888,
+        "LanguagePresence": 1
+      }
+    },
+    {
+      "external_id": "176764436",
+      "original_name": "image-4.png",
+      "saved_name": "176764436__image-4.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/176764436/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    },
+    {
+      "external_id": "173983256",
+      "original_name": "Screenshot 2025-02-05 at 15.59.50.png",
+      "saved_name": "173983256__Screenshot 2025-02-05 at 15.59.50.png",
+      "file_type": "image",
+      "mime_type": "image/png",
+      "upload_type": "File",
+      "upload_time_ms": 1775852400000,
+      "download_url": "https://prod.ally.ac/api/v1/12767/courses/2362618/files/173983256/download",
+      "accessibility_score_raw": 0.25,
+      "accessibility_score_percent": 25,
+      "issues": [
+        {
+          "rule": "ImageDescription",
+          "label": "The image does not have a description",
+          "severity": "Major",
+          "rule_score": 0
+        }
+      ],
+      "issue_count": 1,
+      "raw_results": {
+        "ImageDescription": 0,
+        "ImageDecorative": 0
+      }
+    }
+  ]
+}
