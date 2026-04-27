@@ -20,6 +20,10 @@ A_NS: Final[str] = "http://schemas.openxmlformats.org/drawingml/2006/main"
 REL_NS: Final[str] = "http://schemas.openxmlformats.org/package/2006/relationships"
 PPTX_NS: Final[dict[str, str]] = {"p": P_NS, "a": A_NS, "rel": REL_NS}
 FALLBACK_PLACEHOLDER_TYPES: Final[set[str]] = {"title", "ctrTitle", "subTitle", "body", "obj", "dt", "ftr", "sldNum"}
+PPTX_PRESET_COLORS: Final[dict[str, str]] = {
+    "black": "000000",
+    "white": "FFFFFF",
+}
 
 
 def supports(path: Path, item: dict[str, object]) -> bool:
@@ -151,6 +155,29 @@ def _darken_pptx_scheme_xml(xml_text: str, theme_colors: dict[str, str], backgro
     return pattern.sub(repl, xml_text), changed
 
 
+def _darken_pptx_preset_xml(xml_text: str, background_hex: str = "FFFFFF", theme_dark: str | None = None) -> tuple[str, int]:
+    pattern = re.compile(
+        r"(?P<prefix><a:(?:rPr|defRPr|endParaRPr)\b[^>]*>.*?)"
+        r"(?P<fill><a:solidFill>\s*<a:prstClr\b[^>]*\bval=\"(?P<preset>[^\"]+)\"[^>]*(?:/>|>.*?</a:prstClr>)\s*</a:solidFill>)"
+        r"(?P<suffix>.*?</a:(?:rPr|defRPr|endParaRPr)>)",
+        re.DOTALL,
+    )
+    changed = 0
+
+    def repl(match: re.Match[str]) -> str:
+        nonlocal changed
+        resolved = PPTX_PRESET_COLORS.get(match.group("preset"), "")
+        if not _is_hex_color(resolved):
+            return match.group(0)
+        replacement = _contrast_safe_replacement(resolved, theme_dark, background_hex)
+        if replacement == resolved.upper():
+            return match.group(0)
+        changed += 1
+        return match.group("prefix") + f'<a:solidFill><a:srgbClr val="{replacement}" /></a:solidFill>' + match.group("suffix")
+
+    return pattern.sub(repl, xml_text), changed
+
+
 def _darken_pptx_bullet_xml(xml_text: str, theme_colors: dict[str, str], background_hex: str = "FFFFFF", theme_dark: str | None = None) -> tuple[str, int]:
     srgb_pattern = re.compile(r"(<a:buClr>\s*<a:srgbClr\b[^>]*\bval=\")(?P<hex>[0-9A-Fa-f]{6})(\"[^>]*/?>.*?</a:buClr>)", re.DOTALL)
     scheme_pattern = re.compile(r"(<a:buClr>\s*)<a:schemeClr\b[^>]*\bval=\"(?P<scheme>[^\"]+)\"[^>]*(?:/>|>.*?</a:schemeClr>)(\s*</a:buClr>)", re.DOTALL)
@@ -185,6 +212,18 @@ def _xml_root(xml_text: str) -> ET.Element | None:
         return ET.fromstring(xml_text)
     except ET.ParseError:
         return None
+
+
+def _wrapper_namespace_declarations(xml_text: str) -> str:
+    root_open_match = re.search(r"<(?!\?xml\b)[^>]+>", xml_text)
+    declarations: dict[str, str] = {
+        "xmlns:p": P_NS,
+        "xmlns:a": A_NS,
+    }
+    if root_open_match:
+        for key, value in re.findall(r'(xmlns(?::[A-Za-z_][\w.-]*)?)="([^"]+)"', root_open_match.group(0)):
+            declarations[key] = value
+    return " ".join(f'{key}="{value}"' for key, value in declarations.items())
 
 
 def _resolve_zip_target(base_member: str, target: str) -> str:
@@ -228,6 +267,26 @@ def _load_theme_colors(theme_xml: str | None) -> dict[str, str]:
         if srgb is not None and _is_hex_color(srgb.get("val")):
             colors[name] = srgb.get("val", "").upper()
     return colors
+
+
+def _apply_master_clr_map(theme_colors: dict[str, str], master_xml: str | None) -> dict[str, str]:
+    if not master_xml:
+        return theme_colors
+    root = _xml_root(master_xml)
+    if root is None:
+        return theme_colors
+    clr_map = root.find(".//p:clrMap", PPTX_NS)
+    if clr_map is None:
+        return theme_colors
+    resolved_colors = dict(theme_colors)
+    for alias in ("bg1", "tx1", "bg2", "tx2", "accent1", "accent2", "accent3", "accent4", "accent5", "accent6", "hlink", "folHlink"):
+        mapped_name = clr_map.get(alias)
+        if not mapped_name:
+            continue
+        resolved = theme_colors.get(mapped_name)
+        if isinstance(resolved, str) and _is_hex_color(resolved):
+            resolved_colors[alias] = resolved.upper()
+    return resolved_colors
 
 
 def _extract_color_from_text_props(node: ET.Element, theme_colors: dict[str, str]) -> str | None:
@@ -394,11 +453,12 @@ def _inject_fill_into_text_props(xml_text: str, replacement_hex: str) -> tuple[s
 def _apply_inherited_pptx_placeholder_fills(slide_xml: str, layout_colors: dict[str, str], slide_background_hex: str, theme_colors: dict[str, str], theme_dark: str | None) -> tuple[str, int]:
     changed = 0
     shape_pattern = re.compile(r"<p:sp\b.*?</p:sp>", re.DOTALL)
+    wrapper_namespaces = _wrapper_namespace_declarations(slide_xml)
 
     def replace_shape(match: re.Match[str]) -> str:
         nonlocal changed
         shape_xml = match.group(0)
-        wrapper_root = _xml_root(f'<root xmlns:p="{P_NS}" xmlns:a="{A_NS}">{shape_xml}</root>')
+        wrapper_root = _xml_root(f"<root {wrapper_namespaces}>{shape_xml}</root>")
         if wrapper_root is None or len(wrapper_root) == 0:
             return shape_xml
         placeholder_type = _placeholder_type(wrapper_root[0])
@@ -430,16 +490,19 @@ def _apply_inherited_pptx_placeholder_fills(slide_xml: str, layout_colors: dict[
 def _apply_explicit_pptx_shape_fills(slide_xml: str, slide_background_hex: str, theme_colors: dict[str, str], theme_dark: str | None) -> tuple[str, int]:
     changed = 0
     shape_pattern = re.compile(r"<p:sp\b.*?</p:sp>", re.DOTALL)
+    wrapper_namespaces = _wrapper_namespace_declarations(slide_xml)
 
     def replace_shape(match: re.Match[str]) -> str:
         nonlocal changed
         shape_xml = match.group(0)
-        wrapper_root = _xml_root(f'<root xmlns:p="{P_NS}" xmlns:a="{A_NS}">{shape_xml}</root>')
+        wrapper_root = _xml_root(f"<root {wrapper_namespaces}>{shape_xml}</root>")
         if wrapper_root is None or len(wrapper_root) == 0:
             return shape_xml
         shape_root = wrapper_root[0]
         background_hex = _shape_background_color(shape_root, slide_background_hex, theme_colors)
         updated_shape_xml, local_changed = _darken_pptx_xml(shape_xml, background_hex=background_hex, theme_dark=theme_dark)
+        updated_shape_xml, preset_changed = _darken_pptx_preset_xml(updated_shape_xml, background_hex=background_hex, theme_dark=theme_dark)
+        local_changed += preset_changed
         updated_shape_xml, scheme_changed = _darken_pptx_scheme_xml(updated_shape_xml, theme_colors, background_hex=background_hex, theme_dark=theme_dark)
         local_changed += scheme_changed
         updated_shape_xml, bullet_changed = _darken_pptx_bullet_xml(updated_shape_xml, theme_colors, background_hex=background_hex, theme_dark=theme_dark)
@@ -511,6 +574,7 @@ def remediate_pptx_contrast(input_path: Path, output_path: Path) -> dict[str, ob
                                 theme_xml = zip_text.get(theme_name, theme_xml)
                                 theme_colors = _load_theme_colors(theme_xml)
                                 theme_dark = theme_colors.get("dk1", theme_dark)
+                    theme_colors = _apply_master_clr_map(theme_colors, master_xml)
                     layout_colors = _layout_placeholder_colors(layout_xml, master_xml, theme_colors)
                     slide_background_hex = _slide_background_color(original_xml, layout_xml, master_xml, theme_colors)
                     updated_xml, changed = _apply_explicit_pptx_shape_fills(original_xml, slide_background_hex, theme_colors, theme_dark)

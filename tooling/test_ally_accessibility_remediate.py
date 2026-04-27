@@ -1490,6 +1490,204 @@ class AllyAccessibilityRemediationTests(unittest.TestCase):
             self.assertEqual(paragraph_style.get(f"{{{W_NS}}}val"), "Heading1")
             self.assertIsNotNone(heading_style)
 
+    def test_docx_headings_start_at_one_ignores_empty_heading_one_paragraphs(self) -> None:
+        # Responsible for tooling/remediation/remediation_headings_start_at_one.py and proving an empty Heading1 paragraph does not block promotion of the first non-empty heading to Heading1.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "headings-start-at-one-empty-first-heading.docx"
+            output_path = Path(temp_dir) / "out.docx"
+            with zipfile.ZipFile(input_path, "w") as archive:
+                archive.writestr(
+                    "docProps/core.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <cp:coreProperties xmlns:cp="{CORE_PROPS_NS}" xmlns:dc="{DC_NS}"></cp:coreProperties>""",
+                )
+                archive.writestr(
+                    "word/styles.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <w:styles xmlns:w="{W_NS}">
+                      <w:docDefaults><w:rPrDefault><w:rPr /></w:rPrDefault></w:docDefaults>
+                    </w:styles>""",
+                )
+                archive.writestr(
+                    "word/document.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <w:document xmlns:w="{W_NS}">
+                      <w:body>
+                        <w:p><w:pPr><w:pStyle w:val="Heading1" /></w:pPr></w:p>
+                        <w:p><w:pPr><w:pStyle w:val="Heading2" /></w:pPr><w:r><w:t>Population</w:t></w:r></w:p>
+                        <w:p><w:pPr><w:pStyle w:val="Heading3" /></w:pPr><w:r><w:t>Sample</w:t></w:r></w:p>
+                      </w:body>
+                    </w:document>""",
+                )
+
+            changes = remediate_docx(
+                input_path,
+                output_path,
+                "en-US",
+                "headings-start-at-one-empty-first-heading.docx",
+                {"HeadingsStartAtOne"},
+            )
+            document_root = read_zip_xml(output_path, "word/document.xml")
+            paragraphs = document_root.findall(f".//{{{W_NS}}}body/{{{W_NS}}}p")
+            first_non_empty_style = paragraphs[1].find(f"./{{{W_NS}}}pPr/{{{W_NS}}}pStyle")
+            second_non_empty_style = paragraphs[2].find(f"./{{{W_NS}}}pPr/{{{W_NS}}}pStyle")
+
+            self.assertGreaterEqual(changes["heading_updates"], 1)
+            self.assertIsNotNone(first_non_empty_style)
+            self.assertEqual(first_non_empty_style.get(f"{{{W_NS}}}val"), "Heading1")
+            self.assertIsNotNone(second_non_empty_style)
+            self.assertEqual(second_non_empty_style.get(f"{{{W_NS}}}val"), "Heading3")
+
+    def test_docx_normalizes_illogical_heading_jumps(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "headings-sequential.docx"
+            output_path = Path(temp_dir) / "out.docx"
+            with zipfile.ZipFile(input_path, "w") as archive:
+                archive.writestr(
+                    "docProps/core.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <cp:coreProperties xmlns:cp="{CORE_PROPS_NS}" xmlns:dc="{DC_NS}"></cp:coreProperties>""",
+                )
+                archive.writestr(
+                    "word/styles.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <w:styles xmlns:w="{W_NS}">
+                      <w:docDefaults><w:rPrDefault><w:rPr /></w:rPrDefault></w:docDefaults>
+                    </w:styles>""",
+                )
+                archive.writestr(
+                    "word/document.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <w:document xmlns:w="{W_NS}">
+                      <w:body>
+                        <w:p><w:pPr><w:pStyle w:val="Heading1" /></w:pPr><w:r><w:t>Homework solutions</w:t></w:r></w:p>
+                        <w:p><w:pPr><w:pStyle w:val="Heading3" /></w:pPr><w:r><w:t>Question 2</w:t></w:r></w:p>
+                        <w:p><w:pPr><w:pStyle w:val="Heading1" /></w:pPr><w:r><w:t>Population</w:t></w:r></w:p>
+                        <w:p><w:pPr><w:pStyle w:val="Heading3" /></w:pPr><w:r><w:t>Given information</w:t></w:r></w:p>
+                      </w:body>
+                    </w:document>""",
+                )
+
+            changes = remediate_docx(
+                input_path,
+                output_path,
+                "en-US",
+                "headings-sequential.docx",
+                {"HeadingsSequential"},
+            )
+            document_root = read_zip_xml(output_path, "word/document.xml")
+            heading_styles = []
+            for paragraph in document_root.findall(f".//{{{W_NS}}}body/{{{W_NS}}}p"):
+                style = paragraph.find(f"./{{{W_NS}}}pPr/{{{W_NS}}}pStyle")
+                heading_styles.append(None if style is None else style.get(f"{{{W_NS}}}val"))
+
+            self.assertGreaterEqual(changes["heading_updates"], 2)
+            self.assertEqual(heading_styles, ["Heading1", "Heading2", "Heading1", "Heading2"])
+
+    def test_docx_preserves_repeated_top_level_headings(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "headings-top-level.docx"
+            output_path = Path(temp_dir) / "out.docx"
+            with zipfile.ZipFile(input_path, "w") as archive:
+                archive.writestr(
+                    "docProps/core.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <cp:coreProperties xmlns:cp="{CORE_PROPS_NS}" xmlns:dc="{DC_NS}"></cp:coreProperties>""",
+                )
+                archive.writestr(
+                    "word/styles.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <w:styles xmlns:w="{W_NS}">
+                      <w:docDefaults><w:rPrDefault><w:rPr /></w:rPrDefault></w:docDefaults>
+                    </w:styles>""",
+                )
+                archive.writestr(
+                    "word/document.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <w:document xmlns:w="{W_NS}">
+                      <w:body>
+                        <w:p><w:pPr><w:pStyle w:val="Heading1" /></w:pPr><w:r><w:t>Exam 1</w:t></w:r></w:p>
+                        <w:p><w:pPr><w:pStyle w:val="Heading1" /></w:pPr><w:r><w:t>Exam 2</w:t></w:r></w:p>
+                        <w:p><w:pPr><w:pStyle w:val="Heading2" /></w:pPr><w:r><w:t>Instructions</w:t></w:r></w:p>
+                      </w:body>
+                    </w:document>""",
+                )
+
+            changes = remediate_docx(
+                input_path,
+                output_path,
+                "en-US",
+                "headings-top-level.docx",
+                {"HeadingsSequential"},
+            )
+            document_root = read_zip_xml(output_path, "word/document.xml")
+            heading_styles = []
+            for paragraph in document_root.findall(f".//{{{W_NS}}}body/{{{W_NS}}}p"):
+                style = paragraph.find(f"./{{{W_NS}}}pPr/{{{W_NS}}}pStyle")
+                heading_styles.append(None if style is None else style.get(f"{{{W_NS}}}val"))
+
+            self.assertEqual(changes["heading_updates"], 0)
+            self.assertEqual(heading_styles, ["Heading1", "Heading1", "Heading2"])
+
+    def test_docx_sequential_preserves_custom_heading_styles(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "custom-heading-sequential.docx"
+            output_path = Path(temp_dir) / "out.docx"
+            with zipfile.ZipFile(input_path, "w") as archive:
+                archive.writestr(
+                    "docProps/core.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <cp:coreProperties xmlns:cp="{CORE_PROPS_NS}" xmlns:dc="{DC_NS}"></cp:coreProperties>""",
+                )
+                archive.writestr(
+                    "word/styles.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <w:styles xmlns:w="{W_NS}">
+                      <w:style w:type="paragraph" w:styleId="CustomH2">
+                        <w:name w:val="Custom H2" />
+                        <w:pPr><w:outlineLvl w:val="1" /></w:pPr>
+                      </w:style>
+                      <w:style w:type="paragraph" w:styleId="CustomH4">
+                        <w:name w:val="Custom H4" />
+                        <w:pPr><w:outlineLvl w:val="3" /></w:pPr>
+                      </w:style>
+                    </w:styles>""",
+                )
+                archive.writestr(
+                    "word/document.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <w:document xmlns:w="{W_NS}">
+                      <w:body>
+                        <w:p><w:pPr><w:pStyle w:val="CustomH2" /></w:pPr><w:r><w:t>Unit Two</w:t></w:r></w:p>
+                        <w:p><w:pPr><w:pStyle w:val="CustomH4" /></w:pPr><w:r><w:t>Practice Problems</w:t></w:r></w:p>
+                      </w:body>
+                    </w:document>""",
+                )
+
+            changes = remediate_docx(
+                input_path,
+                output_path,
+                "en-US",
+                "custom-heading-sequential.docx",
+                {"HeadingsSequential"},
+            )
+            document_root = read_zip_xml(output_path, "word/document.xml")
+            paragraphs = document_root.findall(f".//{{{W_NS}}}body/{{{W_NS}}}p")
+
+            first_style = paragraphs[0].find(f"./{{{W_NS}}}pPr/{{{W_NS}}}pStyle")
+            second_style = paragraphs[1].find(f"./{{{W_NS}}}pPr/{{{W_NS}}}pStyle")
+            first_outline = paragraphs[0].find(f"./{{{W_NS}}}pPr/{{{W_NS}}}outlineLvl")
+            second_outline = paragraphs[1].find(f"./{{{W_NS}}}pPr/{{{W_NS}}}outlineLvl")
+
+            self.assertEqual(changes["heading_updates"], 1)
+            self.assertIsNotNone(first_style)
+            self.assertIsNotNone(second_style)
+            self.assertEqual(first_style.get(f"{{{W_NS}}}val"), "CustomH2")
+            self.assertEqual(second_style.get(f"{{{W_NS}}}val"), "CustomH4")
+            self.assertIsNone(first_outline)
+            self.assertIsNotNone(second_outline)
+            self.assertEqual(second_outline.get(f"{{{W_NS}}}val"), "2")
+
     def test_pptx_can_force_black_text_and_table_first_row(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             input_path = Path(temp_dir) / "slides.pptx"
@@ -2254,6 +2452,177 @@ class AllyAccessibilityRemediationTests(unittest.TestCase):
             self.assertGreaterEqual(_contrast_ratio(color.get("val"), "FFFFFF"), TARGET_CONTRAST_RATIO)
             self.assertRegex(result.stdout, r'"contrast_updates":\s*[1-9]\d*')
 
+    def test_single_office_contrast_script_rewrites_clrmap_alias_scheme_text_fill(self) -> None:
+        # Responsible for tooling/remediate_single_office_contrast.py and proving PPTX text fills using slide-master clrMap aliases like bg1 are resolved and rewritten when the aliased theme color fails contrast.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "clrmap_alias_fill_case.pptx"
+            output_path = Path(temp_dir) / "clrmap_alias_fill_case_fixed.pptx"
+            with zipfile.ZipFile(input_path, "w") as archive:
+                archive.writestr(
+                    "docProps/core.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <cp:coreProperties xmlns:cp="{CORE_PROPS_NS}" xmlns:dc="{DC_NS}"></cp:coreProperties>""",
+                )
+                archive.writestr(
+                    "ppt/theme/theme1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <a:theme xmlns:a="{A_NS}" name="Test Theme">
+                      <a:themeElements>
+                        <a:clrScheme name="Test Scheme">
+                          <a:dk1><a:srgbClr val="28324A"/></a:dk1>
+                          <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+                        </a:clrScheme>
+                      </a:themeElements>
+                    </a:theme>""",
+                )
+                archive.writestr(
+                    "ppt/slideMasters/slideMaster1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:sldMaster xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+                      <p:cSld><p:spTree /></p:cSld>
+                      <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink" />
+                    </p:sldMaster>""",
+                )
+                archive.writestr(
+                    "ppt/slideLayouts/slideLayout1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:sldLayout xmlns:p="{P_NS}" xmlns:a="{A_NS}" type="obj">
+                      <p:cSld><p:spTree /></p:cSld>
+                    </p:sldLayout>""",
+                )
+                archive.writestr(
+                    "ppt/slideLayouts/_rels/slideLayout1.xml.rels",
+                    """<?xml version="1.0" encoding="UTF-8"?>
+                    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+                      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+                    </Relationships>""",
+                )
+                archive.writestr(
+                    "ppt/slides/_rels/slide1.xml.rels",
+                    """<?xml version="1.0" encoding="UTF-8"?>
+                    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+                      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+                    </Relationships>""",
+                )
+                archive.writestr(
+                    "ppt/slides/slide1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:sld xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+                      <p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF" /></a:solidFill></p:bgPr></p:bg><p:spTree>
+                        <p:sp>
+                          <p:nvSpPr><p:cNvPr id="10" name="Alias Box"/><p:cNvSpPr/><p:nvPr /></p:nvSpPr>
+                          <p:spPr />
+                          <p:txBody>
+                            <a:bodyPr />
+                            <a:lstStyle />
+                            <a:p>
+                              <a:r><a:rPr lang="en-US" sz="2800"><a:solidFill><a:schemeClr val="bg1" /></a:solidFill></a:rPr><a:t>Alias-based low contrast text</a:t></a:r>
+                              <a:endParaRPr lang="en-US" sz="2800" />
+                            </a:p>
+                          </p:txBody>
+                        </p:sp>
+                      </p:spTree></p:cSld>
+                    </p:sld>""",
+                )
+            original_bytes = input_path.read_bytes()
+
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "tooling/remediate_single_office_contrast.py",
+                    "--input",
+                    str(input_path),
+                    "--output",
+                    str(output_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(output_path.exists())
+            self.assertEqual(input_path.read_bytes(), original_bytes)
+            slide_xml = zipfile.ZipFile(output_path, "r").read("ppt/slides/slide1.xml").decode("utf-8")
+            self.assertNotIn('schemeClr val="bg1"', slide_xml)
+            color = read_zip_xml(output_path, "ppt/slides/slide1.xml").find(
+                f".//{{{A_NS}}}rPr/{{{A_NS}}}solidFill/{{{A_NS}}}srgbClr"
+            )
+            self.assertIsNotNone(color)
+            self.assertGreaterEqual(_contrast_ratio(color.get("val"), "FFFFFF"), TARGET_CONTRAST_RATIO)
+            self.assertRegex(result.stdout, r'"contrast_updates":\s*[1-9]\d*')
+
+    def test_single_office_contrast_script_rewrites_preset_white_text_fill(self) -> None:
+        # Responsible for tooling/remediate_single_office_contrast.py and proving explicit PPTX preset white text fills are converted to darker concrete colors when they fail contrast on a light background.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "preset_white_case.pptx"
+            output_path = Path(temp_dir) / "preset_white_case_fixed.pptx"
+            with zipfile.ZipFile(input_path, "w") as archive:
+                archive.writestr(
+                    "docProps/core.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <cp:coreProperties xmlns:cp="{CORE_PROPS_NS}" xmlns:dc="{DC_NS}"></cp:coreProperties>""",
+                )
+                archive.writestr(
+                    "ppt/theme/theme1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <a:theme xmlns:a="{A_NS}" name="Test Theme">
+                      <a:themeElements>
+                        <a:clrScheme name="Test Scheme">
+                          <a:dk1><a:srgbClr val="28324A"/></a:dk1>
+                          <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+                        </a:clrScheme>
+                      </a:themeElements>
+                    </a:theme>""",
+                )
+                archive.writestr(
+                    "ppt/slides/slide1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:sld xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+                      <p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF" /></a:solidFill></p:bgPr></p:bg><p:spTree>
+                        <p:sp>
+                          <p:nvSpPr><p:cNvPr id="10" name="Preset Box"/><p:cNvSpPr/><p:nvPr /></p:nvSpPr>
+                          <p:spPr />
+                          <p:txBody>
+                            <a:bodyPr />
+                            <a:lstStyle />
+                            <a:p>
+                              <a:r><a:rPr lang="en-US" sz="2800"><a:solidFill><a:prstClr val="white" /></a:solidFill></a:rPr><a:t>Low contrast preset white text</a:t></a:r>
+                              <a:endParaRPr lang="en-US" sz="2800" />
+                            </a:p>
+                          </p:txBody>
+                        </p:sp>
+                      </p:spTree></p:cSld>
+                    </p:sld>""",
+                )
+            original_bytes = input_path.read_bytes()
+
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "tooling/remediate_single_office_contrast.py",
+                    "--input",
+                    str(input_path),
+                    "--output",
+                    str(output_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(output_path.exists())
+            self.assertEqual(input_path.read_bytes(), original_bytes)
+            slide_xml = zipfile.ZipFile(output_path, "r").read("ppt/slides/slide1.xml").decode("utf-8")
+            self.assertNotIn('prstClr val="white"', slide_xml)
+            color = read_zip_xml(output_path, "ppt/slides/slide1.xml").find(
+                f".//{{{A_NS}}}rPr/{{{A_NS}}}solidFill/{{{A_NS}}}srgbClr"
+            )
+            self.assertIsNotNone(color)
+            self.assertGreaterEqual(_contrast_ratio(color.get("val"), "FFFFFF"), TARGET_CONTRAST_RATIO)
+            self.assertRegex(result.stdout, r'"contrast_updates":\s*[1-9]\d*')
+
     def test_single_office_contrast_script_injects_theme_dark_fill_for_title_without_explicit_color(self) -> None:
         # Responsible for tooling/remediate_single_office_contrast.py and proving title placeholders with no explicit slide fill still get a safe dark explicit color on light backgrounds.
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -2799,6 +3168,80 @@ class AllyAccessibilityRemediationTests(unittest.TestCase):
             slide_xml = zipfile.ZipFile(output_path, "r").read("ppt/slides/slide1.xml").decode("utf-8")
             self.assertNotIn('val="8EC400"', slide_xml)
             self.assertIn('<a:buClr><a:srgbClr val="', slide_xml)
+            self.assertRegex(result.stdout, r'"contrast_updates":\s*[1-9]\d*')
+
+    def test_single_office_contrast_script_handles_shape_fragments_with_extra_namespace_prefixes(self) -> None:
+        # Responsible for tooling/remediate_single_office_contrast.py and proving PPTX contrast remediation still rewrites low-contrast text when a shape fragment contains extra namespace-prefixed Office metadata.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "namespace_fragment_case.pptx"
+            output_path = Path(temp_dir) / "namespace_fragment_case_fixed.pptx"
+            with zipfile.ZipFile(input_path, "w") as archive:
+                archive.writestr(
+                    "docProps/core.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <cp:coreProperties xmlns:cp="{CORE_PROPS_NS}" xmlns:dc="{DC_NS}"></cp:coreProperties>""",
+                )
+                archive.writestr(
+                    "ppt/theme/theme1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <a:theme xmlns:a="{A_NS}" name="Test Theme">
+                      <a:themeElements>
+                        <a:clrScheme name="Test Scheme">
+                          <a:dk1><a:srgbClr val="28324A"/></a:dk1>
+                          <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+                        </a:clrScheme>
+                      </a:themeElements>
+                    </a:theme>""",
+                )
+                archive.writestr(
+                    "ppt/slides/slide1.xml",
+                    f"""<?xml version="1.0" encoding="UTF-8"?>
+                    <p:sld xmlns:p="{P_NS}" xmlns:a="{A_NS}" xmlns:ns2="http://schemas.microsoft.com/office/drawing/2014/main">
+                      <p:cSld><p:spTree>
+                        <p:sp>
+                          <p:nvSpPr>
+                            <p:cNvPr id="10" name="Textbox">
+                              <a:extLst>
+                                <a:ext uri="{{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}}">
+                                  <ns2:creationId id="{{TEST-ID}}" />
+                                </a:ext>
+                              </a:extLst>
+                            </p:cNvPr>
+                            <p:cNvSpPr txBox="1"/>
+                            <p:nvPr />
+                          </p:nvSpPr>
+                          <p:spPr />
+                          <p:txBody>
+                            <a:bodyPr />
+                            <a:lstStyle />
+                            <a:p>
+                              <a:r><a:rPr lang="en-US" sz="2800"><a:solidFill><a:srgbClr val="00B0F0" /></a:solidFill></a:rPr><a:t>Actual Y = 400</a:t></a:r>
+                              <a:r><a:rPr lang="en-US" sz="2800"><a:solidFill><a:srgbClr val="FF0000" /></a:solidFill></a:rPr><a:t> error</a:t></a:r>
+                            </a:p>
+                          </p:txBody>
+                        </p:sp>
+                      </p:spTree></p:cSld>
+                    </p:sld>""",
+                )
+
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "tooling/remediate_single_office_contrast.py",
+                    "--input",
+                    str(input_path),
+                    "--output",
+                    str(output_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            slide_xml = zipfile.ZipFile(output_path, "r").read("ppt/slides/slide1.xml").decode("utf-8")
+            self.assertNotIn('val="00B0F0"', slide_xml)
+            self.assertNotIn('val="FF0000"', slide_xml)
             self.assertRegex(result.stdout, r'"contrast_updates":\s*[1-9]\d*')
 
     def test_single_office_contrast_script_rewrites_scheme_bullet_color(self) -> None:
