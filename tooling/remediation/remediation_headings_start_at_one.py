@@ -18,6 +18,10 @@ def supports(path: Path, item: dict[str, object]) -> bool:
     return path.suffix.lower() == ".docx"
 
 
+def _paragraph_text(paragraph: ET.Element) -> str:
+    return "".join(node.text or "" for node in paragraph.findall(f".//{{{W_NS}}}t")).strip()
+
+
 def set_word_first_heading_to_one(root: ET.Element) -> int:
     paragraphs = root.findall(f".//{{{W_NS}}}body/{{{W_NS}}}p")
     for paragraph in paragraphs:
@@ -25,6 +29,8 @@ def set_word_first_heading_to_one(root: ET.Element) -> int:
         if pstyle is None:
             continue
         value = pstyle.get(f"{{{W_NS}}}val") or ""
+        if value.startswith("Heading") and not _paragraph_text(paragraph):
+            continue
         if value.startswith("Heading") and value != "Heading1":
             pstyle.set(f"{{{W_NS}}}val", "Heading1")
             return 1

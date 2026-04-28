@@ -13,6 +13,7 @@ from tooling.remediation.office_package_validation import rewrite_zip_member_byt
 from tooling.remediation.pptx_alt_text_assistant import (
     apply_cnvpr_descr_updates,
     plan_ppt_assistant_aligned_alt_text_updates,
+    plan_ppt_notes_alt_text_updates,
 )
 from tooling.remediation.remediation_llm import AltTextRefiner, ImageDescriber
 from tooling.remediation.remediation_quality import run_office_remediation_with_gates
@@ -129,6 +130,20 @@ def remediate_pptx_alternative_text(
                         validate_xml_member_text(name, current_xml_text)
                         image_descriptions_added += changed
                         member_updates[name] = current_xml_text.encode("utf-8")
+                note_slide_names = [
+                    name for name in archive.namelist() if name.startswith("ppt/notesSlides/notesSlide") and name.endswith(".xml")
+                ]
+                for name in note_slide_names:
+                    original_xml_bytes = archive.read(name)
+                    current_xml_text = original_xml_bytes.decode("utf-8")
+                    notes_root = ET.fromstring(current_xml_text)
+                    updates = plan_ppt_notes_alt_text_updates(notes_root, original_name, llm_refiner)
+                    if not updates:
+                        continue
+                    current_xml_text, changed = apply_cnvpr_descr_updates(current_xml_text, updates)
+                    validate_xml_member_text(name, current_xml_text)
+                    image_descriptions_added += changed
+                    member_updates[name] = current_xml_text.encode("utf-8")
             finally:
                 shutil.rmtree(extracted_asset_dir, ignore_errors=True)
                 shutil.rmtree(preview_dir, ignore_errors=True)

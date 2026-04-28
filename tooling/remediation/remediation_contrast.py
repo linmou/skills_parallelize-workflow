@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import colorsys
 import json
 import re
 import zipfile
@@ -77,6 +78,33 @@ def _is_neutral_color(hex_color: str) -> bool:
     return max(red, green, blue) - min(red, green, blue) <= 12
 
 
+def _apply_luminance_transforms(hex_color: str, lum_mod: int | None, lum_off: int | None) -> str:
+    red = int(hex_color[0:2], 16) / 255.0
+    green = int(hex_color[2:4], 16) / 255.0
+    blue = int(hex_color[4:6], 16) / 255.0
+    hue, lightness, saturation = colorsys.rgb_to_hls(red, green, blue)
+    if lum_mod is not None:
+        lightness *= lum_mod / 100000.0
+    if lum_off is not None:
+        lightness += lum_off / 100000.0
+    lightness = min(max(lightness, 0.0), 1.0)
+    out_red, out_green, out_blue = colorsys.hls_to_rgb(hue, lightness, saturation)
+    return f"{round(out_red * 255):02X}{round(out_green * 255):02X}{round(out_blue * 255):02X}"
+
+
+def _resolve_scheme_color_node(node: ET.Element, theme_colors: dict[str, str]) -> str | None:
+    resolved = theme_colors.get(node.get("val", ""))
+    if not isinstance(resolved, str) or not _is_hex_color(resolved):
+        return None
+    lum_mod_node = node.find("./a:lumMod", PPTX_NS)
+    lum_off_node = node.find("./a:lumOff", PPTX_NS)
+    lum_mod = int(lum_mod_node.get("val", "0")) if lum_mod_node is not None else None
+    lum_off = int(lum_off_node.get("val", "0")) if lum_off_node is not None else None
+    if lum_mod is None and lum_off is None:
+        return resolved.upper()
+    return _apply_luminance_transforms(resolved.upper(), lum_mod, lum_off)
+
+
 def _contrast_safe_replacement(hex_color: str, theme_dark: str | None = None, background_hex: str = "FFFFFF") -> str:
     color = hex_color.upper()
     if contrast_ratio(color, background_hex) >= TARGET_CONTRAST_RATIO:
@@ -96,6 +124,13 @@ def _replace_hex(match: re.Match[str], background_hex: str = "FFFFFF", theme_dar
     if updated == original.upper():
         return match.group(0)
     return match.group(0).replace(original, updated, 1)
+
+
+def _highlight_background_hex(xml_fragment: str) -> str | None:
+    match = re.search(r"<a:highlight>\s*<a:srgbClr\b[^>]*\bval=\"([0-9A-Fa-f]{6})\"", xml_fragment)
+    if match and _is_hex_color(match.group(1)):
+        return match.group(1).upper()
+    return None
 
 
 def _darken_docx_xml(xml_text: str, background_hex: str = "FFFFFF") -> tuple[str, int]:
@@ -124,7 +159,8 @@ def _darken_pptx_xml(xml_text: str, background_hex: str = "FFFFFF", theme_dark: 
 
     def repl(match: re.Match[str]) -> str:
         nonlocal changed
-        replaced = _replace_hex(match, background_hex=background_hex, theme_dark=theme_dark)
+        effective_background = _highlight_background_hex(match.group(0)) or background_hex
+        replaced = _replace_hex(match, background_hex=effective_background, theme_dark=theme_dark)
         if replaced != match.group(0):
             changed += 1
         return replaced
@@ -146,7 +182,8 @@ def _darken_pptx_scheme_xml(xml_text: str, theme_colors: dict[str, str], backgro
         resolved = theme_colors.get(match.group("scheme"), "")
         if not _is_hex_color(resolved):
             return match.group(0)
-        replacement = _contrast_safe_replacement(resolved, theme_dark, background_hex)
+        effective_background = _highlight_background_hex(match.group(0)) or background_hex
+        replacement = _contrast_safe_replacement(resolved, theme_dark, effective_background)
         if replacement == resolved.upper():
             return match.group(0)
         changed += 1
@@ -169,7 +206,8 @@ def _darken_pptx_preset_xml(xml_text: str, background_hex: str = "FFFFFF", theme
         resolved = PPTX_PRESET_COLORS.get(match.group("preset"), "")
         if not _is_hex_color(resolved):
             return match.group(0)
-        replacement = _contrast_safe_replacement(resolved, theme_dark, background_hex)
+        effective_background = _highlight_background_hex(match.group(0)) or background_hex
+        replacement = _contrast_safe_replacement(resolved, theme_dark, effective_background)
         if replacement == resolved.upper():
             return match.group(0)
         changed += 1
@@ -297,9 +335,9 @@ def _extract_color_from_text_props(node: ET.Element, theme_colors: dict[str, str
                 return srgb.get("val", "").upper()
             scheme = text_prop.find("./a:solidFill/a:schemeClr", PPTX_NS)
             if scheme is not None:
-                resolved = theme_colors.get(scheme.get("val", ""))
-                if isinstance(resolved, str) and _is_hex_color(resolved):
-                    return resolved.upper()
+                resolved = _resolve_scheme_color_node(scheme, theme_colors)
+                if resolved:
+                    return resolved
     return None
 
 
@@ -309,9 +347,9 @@ def _extract_direct_fill_color(node: ET.Element, theme_colors: dict[str, str]) -
         return srgb.get("val", "").upper()
     scheme = node.find("./a:solidFill/a:schemeClr", PPTX_NS)
     if scheme is not None:
-        resolved = theme_colors.get(scheme.get("val", ""))
-        if isinstance(resolved, str) and _is_hex_color(resolved):
-            return resolved.upper()
+        resolved = _resolve_scheme_color_node(scheme, theme_colors)
+        if resolved:
+            return resolved
     return None
 
 
@@ -321,9 +359,9 @@ def _extract_background_fill_color(node: ET.Element, theme_colors: dict[str, str
         return srgb.get("val", "").upper()
     scheme = node.find(".//p:bg/p:bgPr/a:solidFill/a:schemeClr", PPTX_NS)
     if scheme is not None:
-        resolved = theme_colors.get(scheme.get("val", ""))
-        if isinstance(resolved, str) and _is_hex_color(resolved):
-            return resolved.upper()
+        resolved = _resolve_scheme_color_node(scheme, theme_colors)
+        if resolved:
+            return resolved
     return None
 
 
@@ -345,6 +383,14 @@ def _shape_text_props_have_fill(shape: ET.Element) -> bool:
 def _shape_text_props_missing_fill(shape: ET.Element) -> bool:
     for tag_name in ("rPr", "defRPr", "endParaRPr"):
         for text_prop in shape.findall(f".//a:{tag_name}", PPTX_NS):
+            if text_prop.find("./a:solidFill", PPTX_NS) is None:
+                return True
+    return False
+
+
+def _table_cell_text_props_missing_fill(cell: ET.Element) -> bool:
+    for tag_name in ("rPr", "defRPr", "endParaRPr"):
+        for text_prop in cell.findall(f".//a:{tag_name}", PPTX_NS):
             if text_prop.find("./a:solidFill", PPTX_NS) is None:
                 return True
     return False
@@ -450,6 +496,16 @@ def _inject_fill_into_text_props(xml_text: str, replacement_hex: str) -> tuple[s
     return updated, changed
 
 
+def _table_cell_background_color(cell: ET.Element, slide_background_hex: str, theme_colors: dict[str, str]) -> str:
+    cell_props = cell.find("./a:tcPr", PPTX_NS)
+    if cell_props is None:
+        return slide_background_hex
+    fill_color = _extract_direct_fill_color(cell_props, theme_colors)
+    if fill_color:
+        return fill_color
+    return slide_background_hex
+
+
 def _apply_inherited_pptx_placeholder_fills(slide_xml: str, layout_colors: dict[str, str], slide_background_hex: str, theme_colors: dict[str, str], theme_dark: str | None) -> tuple[str, int]:
     changed = 0
     shape_pattern = re.compile(r"<p:sp\b.*?</p:sp>", re.DOTALL)
@@ -521,6 +577,38 @@ def _apply_explicit_pptx_shape_fills(slide_xml: str, slide_background_hex: str, 
     return shape_pattern.sub(replace_shape, slide_xml), changed
 
 
+def _apply_explicit_pptx_table_cell_fills(slide_xml: str, slide_background_hex: str, theme_colors: dict[str, str], theme_dark: str | None) -> tuple[str, int]:
+    changed = 0
+    cell_pattern = re.compile(r"<a:tc\b.*?</a:tc>", re.DOTALL)
+    wrapper_namespaces = _wrapper_namespace_declarations(slide_xml)
+
+    def replace_cell(match: re.Match[str]) -> str:
+        nonlocal changed
+        cell_xml = match.group(0)
+        wrapper_root = _xml_root(f"<root {wrapper_namespaces}>{cell_xml}</root>")
+        if wrapper_root is None or len(wrapper_root) == 0:
+            return cell_xml
+        background_hex = _table_cell_background_color(wrapper_root[0], slide_background_hex, theme_colors)
+        updated_cell_xml, local_changed = _darken_pptx_xml(cell_xml, background_hex=background_hex, theme_dark=theme_dark)
+        updated_cell_xml, preset_changed = _darken_pptx_preset_xml(updated_cell_xml, background_hex=background_hex, theme_dark=theme_dark)
+        local_changed += preset_changed
+        updated_cell_xml, scheme_changed = _darken_pptx_scheme_xml(updated_cell_xml, theme_colors, background_hex=background_hex, theme_dark=theme_dark)
+        local_changed += scheme_changed
+        updated_cell_xml, bullet_changed = _darken_pptx_bullet_xml(updated_cell_xml, theme_colors, background_hex=background_hex, theme_dark=theme_dark)
+        local_changed += bullet_changed
+        if (
+            theme_dark
+            and _table_cell_text_props_missing_fill(wrapper_root[0])
+            and contrast_ratio(theme_dark, background_hex) >= TARGET_CONTRAST_RATIO
+        ):
+            updated_cell_xml, injected = _inject_fill_into_text_props(updated_cell_xml, theme_dark)
+            local_changed += injected
+        changed += local_changed
+        return updated_cell_xml
+
+    return cell_pattern.sub(replace_cell, slide_xml), changed
+
+
 def remediate_docx_contrast(input_path: Path, output_path: Path) -> dict[str, object]:
     def mutator(src: Path, dst: Path) -> dict[str, object]:
         with zipfile.ZipFile(src, "r") as archive:
@@ -578,6 +666,8 @@ def remediate_pptx_contrast(input_path: Path, output_path: Path) -> dict[str, ob
                     layout_colors = _layout_placeholder_colors(layout_xml, master_xml, theme_colors)
                     slide_background_hex = _slide_background_color(original_xml, layout_xml, master_xml, theme_colors)
                     updated_xml, changed = _apply_explicit_pptx_shape_fills(original_xml, slide_background_hex, theme_colors, theme_dark)
+                    updated_xml, table_changed = _apply_explicit_pptx_table_cell_fills(updated_xml, slide_background_hex, theme_colors, theme_dark)
+                    changed += table_changed
                     updated_xml, inherited_changed = _apply_inherited_pptx_placeholder_fills(updated_xml, layout_colors, slide_background_hex, theme_colors, theme_dark)
                     changed += inherited_changed
                     if changed:

@@ -47,12 +47,12 @@ def _stem_text(original_name: str) -> str:
     return Path(original_name).stem.replace("_", " ").strip()
 
 
-def _has_visible_text(shape: ET.Element) -> bool:
-    return any((node.text or "").strip() for node in shape.findall(f".//{{{A_NS}}}t"))
-
-
-def _is_placeholder_shape(shape: ET.Element) -> bool:
-    return shape.find(f"{{{P_NS}}}nvSpPr/{{{P_NS}}}nvPr/{{{P_NS}}}ph") is not None
+def _placeholder_type(shape: ET.Element) -> str | None:
+    placeholder = shape.find(f"{{{P_NS}}}nvSpPr/{{{P_NS}}}nvPr/{{{P_NS}}}ph")
+    if placeholder is None:
+        return None
+    placeholder_type = (placeholder.get("type") or "").strip()
+    return placeholder_type or None
 
 
 def _shape_geometry_name(shape: ET.Element) -> str | None:
@@ -97,21 +97,27 @@ def _shape_text(shape: ET.Element) -> str:
     return " ".join(line for line in lines if line)
 
 
-def _dense_visual_slide(root: ET.Element) -> bool:
-    visual_count = (
-        len(root.findall(f".//{{{P_NS}}}pic"))
-        + len(root.findall(f".//{{{P_NS}}}graphicFrame"))
-        + len(root.findall(f".//{{{P_NS}}}cxnSp"))
-        + len(root.findall(f".//{{{P_NS}}}grpSp"))
-    )
-    return visual_count >= 3 and len(root.findall(f".//{{{P_NS}}}pic")) >= 2
+def _sentence(text: str) -> str:
+    stripped = text.strip()
+    if not stripped:
+        return stripped
+    if stripped[-1] in ".!?":
+        return stripped
+    return f"{stripped}."
 
 
-def _diagram_text_shape_fallback(shape: ET.Element) -> str | None:
+def _shape_text_fallback(shape: ET.Element) -> str | None:
     text = " ".join(_shape_text(shape).split())
     if not text:
         return None
-    return f"Diagram label: {text}."
+    placeholder_type = _placeholder_type(shape)
+    if placeholder_type in {"title", "ctrTitle"}:
+        return f"Slide title: {_sentence(text)}"
+    if placeholder_type == "subTitle":
+        return f"Slide subtitle: {_sentence(text)}"
+    if placeholder_type is not None:
+        return f"Slide content: {_sentence(text)}"
+    return f"Slide text: {_sentence(text)}"
 
 
 def _connector_fallback(original_name: str) -> str:
@@ -120,6 +126,10 @@ def _connector_fallback(original_name: str) -> str:
 
 def _group_fallback(original_name: str) -> str:
     return f"Grouped visual from '{_stem_text(original_name)}'."
+
+
+def _notes_slide_image_fallback(original_name: str) -> str:
+    return f"Speaker notes slide preview from '{_stem_text(original_name)}'."
 
 
 def _graphic_frame_fallback(frame: ET.Element, original_name: str) -> str:
@@ -225,7 +235,6 @@ def plan_ppt_assistant_aligned_alt_text_updates(
     embedded_index = 0
     descr_attr = "descr"
     context = collect_ppt_context(root)
-    dense_visual_slide = _dense_visual_slide(root)
 
     for picture in root.findall(f".//{{{P_NS}}}pic"):
         node = picture.find(f"{{{P_NS}}}nvPicPr/{{{P_NS}}}cNvPr")
@@ -296,21 +305,37 @@ def plan_ppt_assistant_aligned_alt_text_updates(
         node = shape.find(f"{{{P_NS}}}nvSpPr/{{{P_NS}}}cNvPr")
         if node is None or (node.get(descr_attr) or "").strip():
             continue
-        if _is_placeholder_shape(shape):
+        object_id = (node.get("id") or "").strip()
+        if not object_id:
+            continue
+        embedded_index += 1
+        fallback_text = _shape_text_fallback(shape)
+        fallback = fallback_text or _shape_fallback(shape, original_name)
+        updates.append((object_id, refine_alt_text(llm_refiner, original_name, embedded_index, fallback, context)))
+
+    return updates
+
+
+def plan_ppt_notes_alt_text_updates(
+    root: ET.Element,
+    original_name: str,
+    llm_refiner: AltTextRefiner | None = None,
+) -> list[AltTextUpdate]:
+    updates: list[AltTextUpdate] = []
+    embedded_index = 0
+    context = collect_ppt_context(root)
+
+    for shape in root.findall(f".//{{{P_NS}}}sp"):
+        if _placeholder_type(shape) != "sldImg":
+            continue
+        node = shape.find(f"{{{P_NS}}}nvSpPr/{{{P_NS}}}cNvPr")
+        if node is None or (node.get("descr") or "").strip():
             continue
         object_id = (node.get("id") or "").strip()
         if not object_id:
             continue
         embedded_index += 1
-        if _has_visible_text(shape):
-            if not dense_visual_slide:
-                continue
-            fallback_text = _diagram_text_shape_fallback(shape)
-            if fallback_text is None:
-                continue
-            fallback = fallback_text
-        else:
-            fallback = _shape_fallback(shape, original_name)
+        fallback = _notes_slide_image_fallback(original_name)
         updates.append((object_id, refine_alt_text(llm_refiner, original_name, embedded_index, fallback, context)))
 
     return updates
